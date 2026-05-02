@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>表达者｜个人主页</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #07111f;
+        color: #ffffff;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .page {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(250, 204, 21, 0.16), transparent 28%),
+          radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.15), transparent 28%),
+          linear-gradient(135deg, #050914 0%, #07111f 48%, #0a2545 100%);
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        min-height: 100vh;
+        padding: 24px 0 40px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 13px;
+        letter-spacing: 0.28em;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #facc15;
+      }
+
+      .nav-badge {
+        padding: 7px 12px;
+        border: 1px solid rgba(125, 211, 252, 0.3);
+        border-radius: 999px;
+        color: #bae6fd;
+        font-size: 13px;
+      }
+
+      .hero {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 0.96fr) minmax(340px, 0.9fr);
+        gap: 52px;
+        align-items: start;
+        padding: 56px 0 28px;
+      }
+
+      .left,
+      .right {
+        min-width: 0;
+      }
+
+      .left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .right {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .identity-block {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .avatar {
+        position: relative;
+        width: min(100%, 320px);
+        height: 82px;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(125, 211, 252, 0.26);
+        background: #000000;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      }
+
+      .avatar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 30% 24%, rgba(56, 189, 248, 0.22), transparent 32%),
+          radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.95), transparent 33%);
+      }
+
+      .avatar-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 24px;
+        background: rgba(0, 0, 0, 0.24);
+        font-size: clamp(18px, 2vw, 24px);
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-align: center;
+      }
+
+      .hero-copy {
+        max-width: 620px;
+      }
+
+      .tag {
+        display: inline-flex;
+        margin-bottom: 10px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(250, 204, 21, 0.28);
+        background: rgba(250, 204, 21, 0.1);
+        color: #fef08a;
+        font-size: 13px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 7ch;
+        font-size: clamp(58px, 8vw, 92px);
+        line-height: 0.88;
+        letter-spacing: -0.06em;
+      }
+
+      .intro {
+        max-width: 520px;
+        margin: 22px 0 0;
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 20px;
+        line-height: 1.75;
+      }
+
+      .panel {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.045);
+        border-radius: 28px;
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.24);
+        backdrop-filter: blur(14px);
+      }
+
+      .current-card {
+        margin-top: 32px;
+        padding: 22px 24px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: #bae6fd;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .current-title {
+        margin: 12px 0 0;
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 750;
+        line-height: 1.42;
+      }
+
+      .trait {
+        margin: 14px 0 0;
+        color: rgba(255, 255, 255, 0.64);
+        line-height: 1.75;
+      }
+
+      .info-grid {
+        order: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 0;
+      }
+
+      .info-card {
+        padding: 20px;
+      }
+
+      .info-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        color: #fef08a;
+        font-weight: 700;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+
+      .chip {
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 14px;
+      }
+
+      .chat-card {
+        order: 1;
+        padding: 26px 24px 24px;
+        border-color: rgba(125, 211, 252, 0.24);
+        background: linear-gradient(180deg, rgba(15, 23, 38, 0.92) 0%, rgba(8, 15, 28, 0.82) 100%);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+      }
+
+      .chat-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 20px;
+      }
+
+      .chat-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        color: #bae6fd;
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      h2 {
+        margin: 10px 0 0;
+        font-size: 32px;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+
+      .spark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 18px;
+        background: rgba(56, 189, 248, 0.1);
+        color: #bae6fd;
+      }
+
+      .question-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .question-btn {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.25);
+        color: rgba(255, 255, 255, 0.76);
+        border-radius: 999px;
+        padding: 11px 14px;
+        font-weight: 650;
+        transition: 0.2s ease;
+      }
+
+      .question-btn:first-child {
+        border-color: rgba(125, 211, 252, 0.45);
+        background: rgba(125, 211, 252, 0.14);
+        color: #e0f2fe;
+      }
+
+      .question-btn:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .messages {
+        height: 300px;
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(0, 0, 0, 0.26);
+      }
+
+      .message-row {
+        display: flex;
+        margin-bottom: 14px;
+      }
+
+      .message-row.avatar {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .message-row.user {
+        justify-content: flex-end;
+      }
+
+      .bubble {
+        padding: 14px 16px;
+        border-radius: 16px;
+        font-size: 15px;
+        line-height: 1.82;
+      }
+      .bubble.avatar {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 20px;
+        border-radius: 14px;
+        background: #101827 !important;
+        background-image: none !important;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: none !important;
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.95;
+        letter-spacing: 0.01em;
+      }
+
+      .chat-card .bubble.avatar,
+      .messages .bubble.avatar,
+      .message-row.avatar .bubble.avatar {
+        background: #101827 !important;
+        background-image: none !important;
+        box-shadow: none !important;
+      }
+
+      .bubble.avatar::before,
+      .bubble.avatar::after {
+        content: none !important;
+        display: none !important;
+      }
+
+      .bubble.user {
+        max-width: 72%;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #1b2433 !important;
+        background-image: none !important;
+        box-shadow: none !important;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 650;
+      }
+
+      .input-bar {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+        padding: 10px;
+        border-radius: 20px;
+        border: 1px solid rgba(125, 211, 252, 0.18);
+        background: rgba(0, 0, 0, 0.34);
+      }
+
+      .input-bar input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #ffffff;
+        padding: 0 14px;
+      }
+
+      .input-bar input::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      .send-btn {
+        border: 0;
+        border-radius: 14px;
+        min-width: 98px;
+        padding: 14px 18px;
+        background: #7dd3fc;
+        color: #0f172a;
+        font-weight: 800;
+        box-shadow: 0 10px 24px rgba(125, 211, 252, 0.22);
+        transition: 0.2s ease;
+      }
+
+      .send-btn:hover {
+        background: #93c5fd;
+      }
+
+      @media (max-width: 860px) {
+        .container {
+          width: min(100% - 24px, 640px);
+          padding-top: 18px;
+        }
+
+        .nav-badge {
+          display: none;
+        }
+
+        .brand {
+          letter-spacing: 0.18em;
+          font-size: 12px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 26px;
+          padding-top: 36px;
+        }
+
+        .identity-block {
+          gap: 18px;
+        }
+
+        .avatar {
+          width: min(100%, 280px);
+          height: 72px;
+          border-radius: 22px;
+        }
+
+        .avatar-text {
+          padding: 0 18px;
+          font-size: 18px;
+        }
+
+        .intro {
+          margin-top: 18px;
+          font-size: 18px;
+          line-height: 1.72;
+        }
+
+        h1 {
+          max-width: none;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .messages {
+          height: 280px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .current-card,
+        .chat-card,
+        .info-card {
+          padding: 18px;
+          border-radius: 24px;
+        }
+
+        .hero {
+          gap: 22px;
+          padding-top: 30px;
+        }
+
+        .avatar {
+          width: 100%;
+          max-width: 260px;
+          height: 68px;
+        }
+
+        .avatar-text {
+          padding: 0 16px;
+          font-size: 16px;
+          letter-spacing: 0.04em;
+        }
+
+        .chat-header {
+          display: block;
+        }
+
+        .spark {
+          display: none;
+        }
+
+        .bubble {
+          font-size: 14px;
+        }
+
+        .bubble.avatar {
+          padding: 16px;
+          line-height: 1.85;
+        }
+
+        .bubble.user {
+          max-width: 86%;
+        }
+
+        .input-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .send-btn {
+          width: 100%;
+          padding: 13px 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <script>
+      const { createApp, nextTick } = Vue;
+
+      createApp({
+        data() {
+          return {
+            profile: {
+              name: "表达者",
+              intro: "一个正在学习 AI 制作产品的通识哲学表达者",
+              current: "整理表达者课程黄金表达语句",
+              identity: "内容整理",
+              interests: ["AI 应用", "哲学", "知识整理", "内容表达"],
+              trait: "喜欢把复杂问题整理成一套有哲学逻辑的表达，我们会根据您的提问进行回复。",
+            },
+            suggestedQuestions: [
+              "你是做什么的？",
+              "你有哪些内容？",
+              "如何将你的内容应用于自我价值实现？",
+            ],
+            input: "",
+            messages: [
+              {
+                role: "avatar",
+                text: "这里是表达者的数字分身。你可以问我：他是做什么的、有哪些内容、内容如何应用于自我价值实现。",
+              },
+            ],
+          };
+        },
+        methods: {
+          sendMessage(text) {
+            const question = (text || this.input).trim();
+            if (!question) return;
+
+            this.messages.push({ role: "user", text: question });
+            this.messages.push({ role: "avatar", text: this.getReply(question) });
+            this.input = "";
+
+            nextTick(() => {
+              const box = this.$refs.messagesBox;
+              if (box) box.scrollTop = box.scrollHeight;
+            });
+          },
+          getReply(question) {
+            if (question.includes("做什么") || question.includes("职业") || question.includes("身份")) {
+              return "表达者目前主要做内容整理，尤其是在整理表达者课程中的黄金表达语句。他关心的不只是把内容存起来，而是把复杂思想转化成更容易被理解、传播和应用的表达。";
+            }
+
+            if (question.includes("哪些内容") || question.includes("内容")) {
+              return "他的内容主要围绕三类：哲学表达、AI 应用、知识整理。更具体地说，是把课程、思想和经验中的关键句子提炼出来，形成有结构、有洞察、能复用的表达素材。";
+            }
+
+            if (question.includes("自我价值") || question.includes("应用") || question.includes("价值实现")) {
+              return "可以把这些内容当作一套“理解自己、表达自己、创造产品”的工具。先用哲学逻辑看清问题，再用知识整理形成结构，最后借助 AI 应用把表达变成作品、服务或产品。";
+            }
+
+            if (question.includes("AI") || question.includes("人工智能")) {
+              return "表达者关注 AI 应用，不只是追热点，而是思考 AI 如何帮助人整理知识、增强表达、制作产品。AI 对他来说，更像是把思想变成作品的放大器。";
+            }
+
+            if (question.includes("哲学")) {
+              return "哲学在这里不是抽象口号，而是一种看问题的底层方法：追问本质、拆解关系、建立逻辑，再把复杂问题说清楚。";
+            }
+
+            return "这个问题可以从表达、AI 和知识整理三个角度来看。表达者更擅长先抓住问题的底层逻辑，再把它整理成清楚、有层次、能被别人理解的话。";
+          },
+        },
+        template: `
+          <main class="page">
+            <section class="container">
+              <nav class="nav">
+                <div class="brand">
+                  <span class="brand-dot"></span>
+                  <span>PERSONAL AI HOMEPAGE</span>
+                </div>
+                <span class="nav-badge">简约 · 深刻 · 对话</span>
+              </nav>
+
+              <section class="hero">
+                <div class="left">
+                  <div class="identity-block">
+                    <div class="avatar" aria-label="头像占位">
+                      <div class="avatar-text">表达者数字客服</div>
+                    </div>
+
+                    <div class="hero-copy">
+                      <span class="tag">内容整理 / AI 产品学习中</span>
+                      <h1>{{ profile.name }}</h1>
+                      <p class="intro">{{ profile.intro }}</p>
+                    </div>
+                  </div>
+
+                  <section class="panel current-card">
+                    <p class="eyebrow">现在主要在做</p>
+                    <p class="current-title">{{ profile.current }}</p>
+                    <p class="trait">{{ profile.trait }}</p>
+                  </section>
+                </div>
+
+                <div class="right">
+                  <section class="info-grid">
+                    <div class="panel info-card">
+                      <p class="info-title">🧠 关心方向</p>
+                      <div class="chips">
+                        <span class="chip">内容表达</span>
+                        <span class="chip">AI 应用</span>
+                        <span class="chip">知识整理</span>
+                      </div>
+                    </div>
+
+                    <div class="panel info-card">
+                      <p class="info-title">📘 兴趣</p>
+                      <div class="chips">
+                        <span class="chip" v-for="item in profile.interests" :key="item">{{ item }}</span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="panel chat-card">
+                    <div class="chat-header">
+                      <div>
+                        <p class="chat-label">💬 数字分身聊天区</p>
+                        <h2>向表达者提问</h2>
+                      </div>
+                      <div class="spark">✦</div>
+                    </div>
+
+                    <div class="question-list">
+                      <button
+                        v-for="question in suggestedQuestions"
+                        :key="question"
+                        class="question-btn"
+                        type="button"
+                        @click="sendMessage(question)"
+                      >
+                        {{ question }}
+                      </button>
+                    </div>
+
+                    <div class="messages" ref="messagesBox">
+                      <div
+                        v-for="(message, index) in messages"
+                        :key="message.role + index"
+                        class="message-row"
+                        :class="message.role"
+                      >
+                        <div class="bubble" :class="message.role">
+                          {{ message.text }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="input-bar">
+                      <input
+                        v-model="input"
+                        placeholder="输入你的问题，例如：你是做什么的？"
+                        @keydown.enter="sendMessage()"
+                      />
+                      <button class="send-btn" type="button" @click="sendMessage()">发送</button>
+                    </div>
+                  </section>
+                </div>
+              </section>
+            </section>
+          </main>
+        `,
+      }).mount("#app");
+    </script>
+  </body>
+</html>
