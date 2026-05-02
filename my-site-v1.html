@@ -210,6 +210,39 @@
         line-height: 1.75;
       }
 
+      .works-card {
+        margin-top: 18px;
+        padding: 22px 24px;
+      }
+
+      .works-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .work-item {
+        padding: 15px 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      .work-source {
+        display: block;
+        margin-bottom: 6px;
+        color: #fef08a;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .work-text {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 15px;
+        line-height: 1.72;
+      }
+
       .info-grid {
         order: 2;
         display: grid;
@@ -220,6 +253,24 @@
 
       .info-card {
         padding: 20px;
+      }
+
+      .contact-card {
+        order: 3;
+        padding: 20px 22px;
+      }
+
+      .contact-line {
+        margin: 10px 0 0;
+        color: rgba(255, 255, 255, 0.74);
+        line-height: 1.7;
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 16px;
       }
 
       .info-title {
@@ -485,7 +536,9 @@
 
       @media (max-width: 520px) {
         .current-card,
+        .works-card,
         .chat-card,
+        .contact-card,
         .info-card {
           padding: 18px;
           border-radius: 24px;
@@ -641,6 +694,37 @@
                     <p class="current-title">{{ profile.current }}</p>
                     <p class="trait">{{ profile.trait }}</p>
                   </section>
+
+                  <section class="panel works-card">
+                    <p class="eyebrow">作品展示</p>
+                    <p class="current-title">哲学经典论述整理</p>
+                    <div class="works-list">
+                      <article class="work-item">
+                        <span class="work-source">叔本华</span>
+                        <p class="work-text">把欲望、痛苦与意志之间的关系整理成更容易理解的表达素材。</p>
+                      </article>
+                      <article class="work-item">
+                        <span class="work-source">康德</span>
+                        <p class="work-text">围绕理性、自由与道德法则，提炼人如何为自己建立判断标准。</p>
+                      </article>
+                      <article class="work-item">
+                        <span class="work-source">黑格尔</span>
+                        <p class="work-text">整理矛盾、否定与发展逻辑，帮助复杂问题形成层次和结构。</p>
+                      </article>
+                      <article class="work-item">
+                        <span class="work-source">维特根斯坦</span>
+                        <p class="work-text">关注语言边界与意义生成，训练把模糊问题说清楚的能力。</p>
+                      </article>
+                      <article class="work-item">
+                        <span class="work-source">尼采</span>
+                        <p class="work-text">从价值重估与自我创造出发，整理个人表达和行动的内在动力。</p>
+                      </article>
+                      <article class="work-item">
+                        <span class="work-source">柏拉图</span>
+                        <p class="work-text">借助理念、灵魂与教育主题，梳理人如何追问更高层次的真实。</p>
+                      </article>
+                    </div>
+                  </section>
                 </div>
 
                 <div class="right">
@@ -659,6 +743,15 @@
                       <div class="chips">
                         <span class="chip" v-for="item in profile.interests" :key="item">{{ item }}</span>
                       </div>
+                    </div>
+                  </section>
+
+                  <section class="panel contact-card">
+                    <p class="info-title">📮 联系方式</p>
+                    <p class="contact-line">如果你对哲学表达、知识整理或 AI 产品化感兴趣，可以直接联系我交流合作。</p>
+                    <div class="contact-actions">
+                      <span class="chip">微信：UNLOCK110</span>
+                      <span class="chip">邮箱：DT@example.com</span>
                     </div>
                   </section>
 
